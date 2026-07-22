@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miraj Uddin Chowdhury</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background: #ffffff;
+        color: #222222;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        line-height: 1.7;
+        font-size: 16px;
+    }
+
+    a {
+        color: #2a5db0;
+    }
+
+    .page {
+        display: flex;
+        max-width: 1100px;
+        margin: 0 auto;
+        align-items: flex-start;
+    }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+        width: 250px;
+        flex-shrink: 0;
+        padding: 56px 28px 56px 0;
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+    }
+
+    .sidebar-header {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 20px;
+    }
+
+    .profile-photo {
+        width: 140px;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 6px;
+        display: block;
+        margin-bottom: 16px;
+    }
+
+    .sidebar h1 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        line-height: 1.3;
+    }
+
+    .title-line {
+        font-size: 0.92rem;
+        color: #444;
+        margin-bottom: 2px;
+    }
+
+    .social-list {
+        list-style: none;
+        margin: 18px 0 26px;
+    }
+
+    .social-list li {
+        margin-bottom: 4px;
+        font-size: 0.9rem;
+    }
+
+    .social-list a {
+        color: #2a5db0;
+        text-decoration: none;
+    }
+
+    .social-list a:hover {
+        text-decoration: underline;
+    }
+
+    .side-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        border-top: 1px solid #e5e5e5;
+        padding-top: 18px;
+    }
+
+    .side-nav a {
+        color: #333;
+        text-decoration: none;
+        font-size: 0.92rem;
+        padding: 3px 0;
+    }
+
+    .side-nav a:hover {
+        color: #2a5db0;
+    }
+
+    /* ---------- Main content ---------- */
+    .content {
+        flex: 1;
+        min-width: 0;
+        padding: 56px 24px 100px 40px;
+        border-left: 1px solid #eeeeee;
+    }
+
+    section {
+        margin-bottom: 46px;
+        scroll-margin-top: 24px;
+    }
+
+    section:last-child {
+        margin-bottom: 0;
+    }
+
+    h2 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: #111;
+    }
+
+    p {
+        margin-bottom: 12px;
+        color: #333;
+    }
+
+    /* Entries */
+    .entry {
+        margin-bottom: 22px;
+    }
+
+    .entry:last-child {
+        margin-bottom: 0;
+    }
+
+    .entry-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 2px 12px;
+    }
+
+    .entry-title {
+        font-weight: 600;
+        color: #111;
+    }
+
+    .entry-date {
+        font-size: 0.85rem;
+        color: #777;
+        white-space: nowrap;
+    }
+
+    .entry-sub {
+        font-size: 0.92rem;
+        color: #555;
+        margin-bottom: 6px;
+    }
+
+    ul.entry-list {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    ul.entry-list li {
+        position: relative;
+        padding-left: 15px;
+        margin-bottom: 5px;
+        font-size: 0.95rem;
+        color: #333;
+    }
+
+    ul.entry-list li::before {
+        content: "\2013";
+        position: absolute;
+        left: 0;
+        color: #999;
+    }
+
+    /* Publications */
+    .pub-list {
+        list-style: none;
+    }
+
+    .pub-list li {
+        margin-bottom: 12px;
+        font-size: 0.95rem;
+        color: #333;
+    }
+
+    .pub-list li span.status {
+        color: #777;
+    }
+
+    /* Projects */
+    .project-title a {
+        color: #111;
+        text-decoration: none;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .project-title a:hover {
+        border-bottom-color: #2a5db0;
+        color: #2a5db0;
+    }
+
+    /* Skills */
+    .skill-row {
+        font-size: 0.95rem;
+        margin-bottom: 8px;
+        color: #333;
+    }
+
+    .skill-row strong {
+        color: #111;
+        display: inline-block;
+        min-width: 130px;
+    }
+
+    footer {
+        margin-top: 60px;
+        padding-top: 18px;
+        border-top: 1px solid #eee;
+        font-size: 0.8rem;
+        color: #999;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 860px) {
+        .page {
+            flex-direction: column;
+        }
+
+        .sidebar {
+            width: 100%;
+            position: relative;
+            padding: 36px 20px 24px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .side-nav {
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 4px 14px;
+        }
+
+        .content {
+            padding: 32px 20px 70px;
+            border-left: none;
+        }
+
+        .profile-photo {
+            width: 100px;
+            height: 100px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        body {
+            font-size: 15px;
+        }
+
+        .sidebar h1 {
+            font-size: 1.15rem;
+        }
+
+        .sidebar-header {
+            gap: 0;
+        }
+
+        .profile-photo {
+            width: 80px;
+            height: 80px;
+        }
+
+        .entry-top {
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .skill-row strong {
+            display: block;
+            min-width: 0;
+            margin-bottom: 2px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img class="profile-photo" src="C:\D drive\miraj-website\profile.jpeg" alt="Miraj Uddin Chowdhury">
+            <div class="sidebar-header-text">
+                <h1>Miraj Uddin Chowdhury</h1>
+                <p class="title-line">Associate Software Developer</p>
+                <p class="title-line">Akij iBOS</p>
+                <p class="title-line">Chattogram, Bangladesh</p>
+            </div>
+        </div>
+
+        <ul class="social-list">
+            <li><a href="mailto:mirazchowdhury03@gmail.com">Email</a></li>
+            <li><a href="https://github.com/mirazchowdhury" target="_blank">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/miraj-uddin-chowdhury-0476b8202/" target="_blank">LinkedIn</a></li>
+        </ul>
+
+        <nav class="side-nav">
+            <a href="#research">Research Interests</a>
+            <a href="#publications">Publications</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#training">Training</a>
+            <a href="#volunteering">Volunteering</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+
+        <section id="research">
+            <h2>Research Interests</h2>
+            <p>Natural Language Processing (NLP), Efficiency in Large Language Models (Tiny LLMs), Knowledge Distillation, Low-Resource Language Processing, Parameter-Efficient Fine-Tuning (LoRA), and Model Quantization.</p>
+        </section>
+
+        <section id="publications">
+            <h2>Publications &amp; Manuscripts</h2>
+            <ul class="pub-list">
+                <li><strong>M. U. Chowdhury</strong>, et al., "Tiny LLMs for Efficient Bangla Cyberbullying Analysis via Knowledge Distillation and Quantization," <span class="status">(In Preparation / Under Review)</span>.</li>
+                <li><strong>M. U. Chowdhury</strong>, M. Mahiuddin, "Design and Implementation of an Integrated RFID-Based Campus-Wide Payment Architecture," <span class="status">(Thesis Paper / Preprint)</span>.</li>
+            </ul>
+        </section>
+
+        <section id="experience">
+            <h2>Experience</h2>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Associate Software Developer &mdash; Akij iBOS</span>
+                </div>
+                <p class="entry-sub">Software Engineering &amp; AI Development</p>
+                <ul class="entry-list">
+                    <li>Explored and implemented Large Language Models (LLMs) and NLP tasks for innovative business process automation.</li>
+                    <li>Worked directly under senior engineers, contributing to ongoing AI-driven projects and maintaining high code quality through testing and documentation.</li>
+                    <li>Researched emerging AI trends to brainstorm and integrate innovative technical solutions.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Undergraduate Research Assistant &mdash; IIUC</span>
+                </div>
+                <p class="entry-sub">Department of CSE &nbsp;|&nbsp; Supervised by Prof. Md. Mahiuddin</p>
+                <ul class="entry-list">
+                    <li>Conducted research on embedded IoT systems and transaction reporting algorithms for campus-wide payment infrastructure.</li>
+                    <li>Designed and deployed system integration using Raspberry Pi and RFID technologies, documenting structural data flows and analytical results.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Data Analyst Intern &mdash; NexGenix (Dept. of AI R&amp;D)</span>
+                </div>
+                <p class="entry-sub">Data Processing &amp; Automation</p>
+                <ul class="entry-list">
+                    <li>Cleaned and processed large-scale datasets using Python, streamlining AI research and analytics pipelines.</li>
+                    <li>Automated data preprocessing and reporting workflows, significantly reducing manual effort and minimizing errors.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">International Islamic University Chittagong</span>
+                    <span class="entry-date">April 2020 &ndash; December 2024</span>
+                </div>
+                <p class="entry-sub">Bachelor of Science in Computer Science and Engineering (CSE) &nbsp;&mdash;&nbsp; CGPA: 3.09/4.00</p>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title project-title"><a href="https://github.com/mirazchowdhury/live-camera-ocr" target="_blank">Live Camera OCR System</a></span>
+                </div>
+                <ul class="entry-list">
+                    <li>Engineered a real-time computer vision pipeline (Python, OpenCV, Tesseract) to extract text from live camera feeds, eliminating manual data entry and enabling instant digitization.</li>
+                    <li>Implemented frame preprocessing (noise reduction, thresholding) to improve OCR accuracy under varying lighting and camera angles.</li>
+                    <li>Designed a lightweight interface for on-the-fly text capture, review, and export without any manual typing.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title project-title"><a href="https://github.com/mirazchowdhury/cv_text_extraction" target="_blank">Automated CV/Resume Parser</a></span>
+                </div>
+                <ul class="entry-list">
+                    <li>Developed an NLP-based text extraction tool (Python, Regex) to parse unstructured resumes into structured data, significantly reducing manual screening time for recruitment.</li>
+                    <li>Built pattern-matching rules to reliably extract key fields such as contact details, skills, and work experience from varied resume formats.</li>
+                    <li>Exported parsed results into structured formats (CSV/JSON) for easy integration with downstream recruitment systems.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title project-title"><a href="https://github.com/mirazchowdhury/spam_mail_classifier_git" target="_blank">Spam Mail Classifier</a></span>
+                </div>
+                <ul class="entry-list">
+                    <li>Built a robust machine learning classification model using TF-IDF vectorization (Scikit-Learn) to accurately identify spam, enhancing inbox security with high accuracy.</li>
+                    <li>Performed text preprocessing (tokenization, stop-word removal) and feature engineering to improve model generalization on unseen emails.</li>
+                    <li>Evaluated model performance using precision, recall, and F1-score to keep the false-positive rate on legitimate emails low.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title project-title"><a href="https://huggingface.co/spaces/Miraj74/Neuroscope" target="_blank">Neuroscope (Medical AI App)</a></span>
+                </div>
+                <ul class="entry-list">
+                    <li>Deployed an interactive AI application for neurological data analysis (Deep Learning, Hugging Face), transforming complex models into real-time, accessible diagnostic assistance tools.</li>
+                    <li>Integrated a Hugging Face-hosted deep learning model into a simple web interface for quick, non-technical access to predictions.</li>
+                    <li>Focused on interpretability and clear result presentation to make outputs understandable for end users.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title project-title"><a href="https://huggingface.co/spaces/Miraj74/CMRS" target="_blank">CMRS (AI Web Application)</a></span>
+                </div>
+                <ul class="entry-list">
+                    <li>Architected and cloud-hosted an end-to-end predictive web application (Machine Learning, Gradio/Streamlit), providing users with real-time, data-driven insights through a seamless interface.</li>
+                    <li>Designed the data pipeline from input collection to prediction, ensuring smooth end-to-end request handling.</li>
+                    <li>Optimized the interface for responsiveness and ease of use across devices using Gradio/Streamlit components.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <p class="skill-row"><strong>Programming &amp; Tech:</strong> Python, SQL, MS Excel, Google Sheets, Git/GitHub, LaTeX</p>
+            <p class="skill-row"><strong>AI/ML &amp; NLP:</strong> Large Language Models (LLMs), TensorFlow, Vector Search, Scikit-Learn, LoRA, Quantization</p>
+            <p class="skill-row"><strong>Data Analysis:</strong> Pandas, NumPy, Matplotlib, Seaborn, Data Cleaning, Data Visualization, Automation</p>
+            <p class="skill-row"><strong>Research:</strong> Literature Review, Experimental Design, Knowledge Distillation, Model Evaluation, Reproducible Research, Technical Writing</p>
+        </section>
+
+        <section id="training">
+            <h2>Training &amp; Certifications</h2>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Quality Assurance and Software Testing</span>
+                    <span class="entry-date">Sep 2024 &ndash; Dec 2024</span>
+                </div>
+                <p class="entry-sub">EDGE Project</p>
+                <ul class="entry-list">
+                    <li>Gained hands-on experience in software testing and QA tools like JMeter, Selenium, and Postman.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Data Science Certification Programme</span>
+                    <span class="entry-date">Mar 2024 &ndash; Aug 2024</span>
+                </div>
+                <p class="entry-sub">Ostad</p>
+                <ul class="entry-list">
+                    <li>Learned Python, SQL, and data visualization tools like Pandas and Matplotlib.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Job Readiness Training</span>
+                    <span class="entry-date">Jul 2024 &ndash; Aug 2024</span>
+                </div>
+                <p class="entry-sub">BRAC Career Hub</p>
+            </div>
+        </section>
+
+        <section id="volunteering">
+            <h2>Volunteering</h2>
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Farhana's Brainstation</span>
+                    <span class="entry-date">Mar 2024 &ndash; Dec 2024</span>
+                </div>
+                <p class="entry-sub">Campus Ambassador</p>
+                <ul class="entry-list">
+                    <li>Promoted training programs and engaged with students to increase participation in skill-development activities.</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            &copy; 2026 Miraj Uddin Chowdhury
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    const navLinks = document.querySelectorAll('.side-nav a');
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const id = link.getAttribute('href').substring(1);
+            const target = document.getElementById(id);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                try {
+                    history.replaceState(null, '', '#' + id);
+                } catch (err) {
+                    // Ignored in sandboxed preview contexts.
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
