@@ -324,6 +324,7 @@
         </ul>
 
         <nav class="side-nav">
+            <a href="#summary">Summary</a>
             <a href="#research">Research Interests</a>
             <a href="#publications">Publications</a>
             <a href="#experience">Experience</a>
@@ -337,6 +338,11 @@
 
     <main class="content">
 
+        <section id="summary">
+            <h2>Summary</h2>
+            <p>Computer Science graduate and NLP Researcher specializing in resource-efficient Large Language Models (LLMs) and model compression. Demonstrated research experience in Knowledge Distillation, Parameter-Efficient Fine-Tuning (PEFT/LoRA), and Model Quantization, with a specific focus on scaling compact architectures for low-resource languages like Bangla. Driven to pursue advanced research in low-latency, scalable language modeling and efficient representation learning.</p>
+        </section>
+
         <section id="research">
             <h2>Research Interests</h2>
             <p>Natural Language Processing (NLP), Efficiency in Large Language Models (Tiny LLMs), Knowledge Distillation, Low-Resource Language Processing, Parameter-Efficient Fine-Tuning (LoRA), and Model Quantization.</p>
@@ -344,10 +350,32 @@
 
         <section id="publications">
             <h2>Publications &amp; Manuscripts</h2>
-            <ul class="pub-list">
-                <li><strong>M. U. Chowdhury</strong>, et al., "Tiny LLMs for Efficient Bangla Cyberbullying Analysis via Knowledge Distillation and Quantization," <span class="status">(In Preparation / Under Review)</span>.</li>
-                <li><strong>M. U. Chowdhury</strong>, M. Mahiuddin, "Design and Implementation of an Integrated RFID-Based Campus-Wide Payment Architecture," <span class="status">(Thesis Paper / Preprint)</span>.</li>
-            </ul>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Tiny LLMs for Efficient Bangla Cyberbullying Analysis via Knowledge Distillation and Quantization</span>
+                    <span class="entry-date">In Preparation / Under Review</span>
+                </div>
+                <ul class="entry-list">
+                    <li>Developed ultra-compact language models (10&ndash;60M parameters) for fine-grained cyberbullying and threat detection in Bangla text using stratified Mendeley datasets.</li>
+                    <li>Implemented Knowledge Distillation with soft targets and hidden-layer matching from teacher models (Bangla BERT, F1 93%), combined with LoRA fine-tuning.</li>
+                    <li>Applied 8-bit dynamic quantization on low-resource hardware, achieving significant CPU inference speedups while retaining macro-F1 accuracy.</li>
+                    <li>Benchmarked performance across multi-class cyberbullying subsets, with particular focus on rare threat and harassment detection.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Design and Implementation of an Integrated RFID-Based Campus-Wide Payment Architecture</span>
+                    <span class="entry-date">Thesis Paper / Preprint</span>
+                </div>
+                <ul class="entry-list">
+                    <li>Engineered an end-to-end embedded IoT payment ecosystem using Raspberry Pi and RFID modules for real-time university micro-transactions.</li>
+                    <li>Designed low-latency transaction reporting algorithms and offline local caching mechanisms to prevent service interruption.</li>
+                    <li>Built relational database schemas for dynamic balance synchronization and automated logging for audit trails.</li>
+                    <li>Conducted concurrency testing simulating peak campus usage, benchmarking reliability under high transaction density.</li>
+                </ul>
+            </div>
         </section>
 
         <section id="experience">
@@ -404,23 +432,40 @@
 
             <div class="entry">
                 <div class="entry-top">
-                    <span class="entry-title project-title"><a href="https://github.com/mirazchowdhury/live-camera-ocr" target="_blank">Live Camera OCR System</a></span>
+                    <span class="entry-title project-title">NeuroScope-AI (Agentic AI Chatbot App)</span>
                 </div>
+                <p class="entry-sub">Python, Groq Cloud API, Gradio, LLMs, Agentic Workflows</p>
                 <ul class="entry-list">
-                    <li>Engineered a real-time computer vision pipeline (Python, OpenCV, Tesseract) to extract text from live camera feeds, eliminating manual data entry and enabling instant digitization.</li>
-                    <li>Implemented frame preprocessing (noise reduction, thresholding) to improve OCR accuracy under varying lighting and camera angles.</li>
-                    <li>Designed a lightweight interface for on-the-fly text capture, review, and export without any manual typing.</li>
+                    <li>Architected a real-time Agentic AI chatbot integrating Groq Cloud API and autonomous web search tool-calling with custom domain filtering.</li>
+                    <li>Implemented multi-turn conversational state management and tailored prompt engineering to deliver contextual and grounded responses.</li>
+                    <li>Built an interactive Gradio web interface leveraging multithreading for asynchronous streaming and low-latency rendering.</li>
+                    <li>Added fallback handling and structured JSON output parsing to ensure robust multi-agent tool execution.</li>
                 </ul>
             </div>
 
             <div class="entry">
                 <div class="entry-top">
-                    <span class="entry-title project-title"><a href="https://github.com/mirazchowdhury/cv_text_extraction" target="_blank">Automated CV/Resume Parser</a></span>
+                    <span class="entry-title project-title">Document RAG &amp; Automated Resume Parser</span>
                 </div>
+                <p class="entry-sub">Python, Docling, Vector RAG, Regex, NLP</p>
                 <ul class="entry-list">
-                    <li>Developed an NLP-based text extraction tool (Python, Regex) to parse unstructured resumes into structured data, significantly reducing manual screening time for recruitment.</li>
-                    <li>Built pattern-matching rules to reliably extract key fields such as contact details, skills, and work experience from varied resume formats.</li>
-                    <li>Exported parsed results into structured formats (CSV/JSON) for easy integration with downstream recruitment systems.</li>
+                    <li>Integrated Docling for layout-aware PDF extraction, parsing multi-column structures and tables into clean text representations.</li>
+                    <li>Built a vector RAG pipeline using dense vector embeddings and cosine similarity to semantically search candidate profiles.</li>
+                    <li>Engineered automated regex and NLP post-processing pipelines to extract structured JSON attributes with high precision.</li>
+                    <li>Evaluated retrieval accuracy on unstructured CV formats, significantly reducing manual screening time for recruitment.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title project-title"><a href="https://github.com/mirazchowdhury/live-camera-ocr" target="_blank">Live Camera OCR System</a></span>
+                </div>
+                <p class="entry-sub">Python, OpenCV, Tesseract OCR, Computer Vision</p>
+                <ul class="entry-list">
+                    <li>Engineered a real-time vision pipeline using Python, OpenCV, and Tesseract to digitize text live from webcam streams.</li>
+                    <li>Applied dynamic Region of Interest (ROI) and Area of Interest (AOI) masking to isolate target text areas.</li>
+                    <li>Implemented adaptive thresholding, noise filtering, and contour detection algorithms to optimize contrast prior to OCR.</li>
+                    <li>Optimized frame processing loops with asynchronous frame grabbing to maintain high FPS performance.</li>
                 </ul>
             </div>
 
@@ -428,42 +473,21 @@
                 <div class="entry-top">
                     <span class="entry-title project-title"><a href="https://github.com/mirazchowdhury/spam_mail_classifier_git" target="_blank">Spam Mail Classifier</a></span>
                 </div>
+                <p class="entry-sub">Scikit-Learn, Machine Learning, TF-IDF, Python</p>
                 <ul class="entry-list">
-                    <li>Built a robust machine learning classification model using TF-IDF vectorization (Scikit-Learn) to accurately identify spam, enhancing inbox security with high accuracy.</li>
-                    <li>Performed text preprocessing (tokenization, stop-word removal) and feature engineering to improve model generalization on unseen emails.</li>
+                    <li>Built a machine learning text classification engine using TF-IDF feature extraction to accurately filter spam messages.</li>
+                    <li>Developed automated preprocessing workflows including text normalization, tokenization, and stop-word removal.</li>
                     <li>Evaluated model performance using precision, recall, and F1-score to keep the false-positive rate on legitimate emails low.</li>
-                </ul>
-            </div>
-
-            <div class="entry">
-                <div class="entry-top">
-                    <span class="entry-title project-title"><a href="https://huggingface.co/spaces/Miraj74/Neuroscope" target="_blank">Neuroscope (Medical AI App)</a></span>
-                </div>
-                <ul class="entry-list">
-                    <li>Deployed an interactive AI application for neurological data analysis (Deep Learning, Hugging Face), transforming complex models into real-time, accessible diagnostic assistance tools.</li>
-                    <li>Integrated a Hugging Face-hosted deep learning model into a simple web interface for quick, non-technical access to predictions.</li>
-                    <li>Focused on interpretability and clear result presentation to make outputs understandable for end users.</li>
-                </ul>
-            </div>
-
-            <div class="entry">
-                <div class="entry-top">
-                    <span class="entry-title project-title"><a href="https://huggingface.co/spaces/Miraj74/CMRS" target="_blank">CMRS (AI Web Application)</a></span>
-                </div>
-                <ul class="entry-list">
-                    <li>Architected and cloud-hosted an end-to-end predictive web application (Machine Learning, Gradio/Streamlit), providing users with real-time, data-driven insights through a seamless interface.</li>
-                    <li>Designed the data pipeline from input collection to prediction, ensuring smooth end-to-end request handling.</li>
-                    <li>Optimized the interface for responsiveness and ease of use across devices using Gradio/Streamlit components.</li>
                 </ul>
             </div>
         </section>
 
         <section id="skills">
             <h2>Skills</h2>
-            <p class="skill-row"><strong>Programming &amp; Tech:</strong> Python, SQL, MS Excel, Google Sheets, Git/GitHub, LaTeX</p>
-            <p class="skill-row"><strong>AI/ML &amp; NLP:</strong> Large Language Models (LLMs), TensorFlow, Vector Search, Scikit-Learn, LoRA, Quantization</p>
-            <p class="skill-row"><strong>Data Analysis:</strong> Pandas, NumPy, Matplotlib, Seaborn, Data Cleaning, Data Visualization, Automation</p>
-            <p class="skill-row"><strong>Research:</strong> Literature Review, Experimental Design, Knowledge Distillation, Model Evaluation, Reproducible Research, Technical Writing</p>
+            <p class="skill-row"><strong>Programming &amp; Tools:</strong> Python, SQL, Git/GitHub, LaTeX, MS Excel, Google Sheets</p>
+            <p class="skill-row"><strong>AI/ML &amp; NLP:</strong> Large Language Models (LLMs), Knowledge Distillation, PEFT/LoRA, Quantization, Vector Search, RAG</p>
+            <p class="skill-row"><strong>Data Analytics:</strong> Pandas, NumPy, Matplotlib, Seaborn, Data Cleaning, Automation Pipelines</p>
+            <p class="skill-row"><strong>Research:</strong> Literature Review, Experimental Design, Model Evaluation, Reproducible Research, Technical Writing</p>
         </section>
 
         <section id="training">
@@ -497,6 +521,9 @@
                     <span class="entry-date">Jul 2024 &ndash; Aug 2024</span>
                 </div>
                 <p class="entry-sub">BRAC Career Hub</p>
+                <ul class="entry-list">
+                    <li>Participated in professional career development workshops focusing on interview readiness and industry skill alignment.</li>
+                </ul>
             </div>
         </section>
 
