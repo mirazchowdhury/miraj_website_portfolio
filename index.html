@@ -133,10 +133,10 @@
     }
 
     h2 {
-        font-size: 1.15rem;
-        font-weight: 600;
-        margin-bottom: 16px;
-        color: #111;
+        font-size: 1.45rem;
+        font-weight: 700;
+        margin-bottom: 18px;
+        color: #2a5db0;
     }
 
     p {
@@ -226,16 +226,25 @@
     }
 
     /* Skills */
-    .skill-row {
-        font-size: 0.95rem;
-        margin-bottom: 8px;
-        color: #333;
+    .skill-group {
+        margin-bottom: 16px;
     }
 
-    .skill-row strong {
-        color: #111;
-        display: inline-block;
-        min-width: 130px;
+    .skill-group:last-child {
+        margin-bottom: 0;
+    }
+
+    .skill-label {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #2a5db0;
+        margin-bottom: 4px;
+    }
+
+    .skill-items {
+        font-size: 0.95rem;
+        color: #333;
+        margin-bottom: 0;
     }
 
     footer {
@@ -298,12 +307,6 @@
             flex-direction: column;
             gap: 2px;
         }
-
-        .skill-row strong {
-            display: block;
-            min-width: 0;
-            margin-bottom: 2px;
-        }
     }
 </style>
 </head>
@@ -362,7 +365,7 @@
                     <span class="entry-date">In Preparation / Under Review</span>
                 </div>
                 <ul class="entry-list">
-                    <li>Developed ultra-compact language models (10&ndash;60M parameters) for fine-grained cyberbullying and threat detection in Bangla text using stratified Mendeley datasets.</li>
+                    <li>Developed ultra-compact language models (10-60M parameters) for fine-grained cyberbullying and threat detection in Bangla text using stratified Mendeley datasets.</li>
                     <li>Implemented Knowledge Distillation with soft targets and hidden-layer matching from teacher models (Bangla BERT, F1 93%), combined with LoRA fine-tuning.</li>
                     <li>Applied 8-bit dynamic quantization on low-resource hardware, achieving significant CPU inference speedups while retaining macro-F1 accuracy.</li>
                     <li>Benchmarked performance across multi-class cyberbullying subsets, with particular focus on rare threat and harassment detection.</li>
@@ -388,7 +391,7 @@
 
             <div class="entry">
                 <div class="entry-top">
-                    <span class="entry-title">Associate Software Developer &mdash; Akij iBOS</span>
+                    <span class="entry-title">Associate Software Developer - Akij iBOS</span>
                 </div>
                 <p class="entry-sub">Software Engineering &amp; AI Development</p>
                 <ul class="entry-list">
@@ -400,7 +403,7 @@
 
             <div class="entry">
                 <div class="entry-top">
-                    <span class="entry-title">Undergraduate Research Assistant &mdash; IIUC</span>
+                    <span class="entry-title">Undergraduate Research Assistant - IIUC</span>
                 </div>
                 <p class="entry-sub">Department of CSE &nbsp;|&nbsp; Supervised by Prof. Md. Mahiuddin</p>
                 <ul class="entry-list">
@@ -411,7 +414,7 @@
 
             <div class="entry">
                 <div class="entry-top">
-                    <span class="entry-title">Data Analyst Intern &mdash; NexGenix (Dept. of AI R&amp;D)</span>
+                    <span class="entry-title">Data Analyst Intern - NexGenix (Dept. of AI R&amp;D)</span>
                 </div>
                 <p class="entry-sub">Data Processing &amp; Automation</p>
                 <ul class="entry-list">
@@ -426,9 +429,9 @@
             <div class="entry">
                 <div class="entry-top">
                     <span class="entry-title">International Islamic University Chittagong</span>
-                    <span class="entry-date">April 2020 &ndash; December 2024</span>
+                    <span class="entry-date">April 2020 - December 2024</span>
                 </div>
-                <p class="entry-sub">Bachelor of Science in Computer Science and Engineering (CSE) &nbsp;&mdash;&nbsp; CGPA: 3.09/4.00</p>
+                <p class="entry-sub">Bachelor of Science in Computer Science and Engineering (CSE) &nbsp;-&nbsp; CGPA: 3.09/4.00</p>
             </div>
         </section>
 
@@ -503,10 +506,26 @@
 
         <section id="skills">
             <h2>Skills</h2>
-            <p class="skill-row"><strong>Programming &amp; Tools:</strong> Python, SQL, Git/GitHub, LaTeX, MS Excel, Google Sheets</p>
-            <p class="skill-row"><strong>AI/ML &amp; NLP:</strong> Large Language Models (LLMs), Knowledge Distillation, PEFT/LoRA, Quantization, Vector Search, RAG</p>
-            <p class="skill-row"><strong>Data Analytics:</strong> Pandas, NumPy, Matplotlib, Seaborn, Data Cleaning, Automation Pipelines</p>
-            <p class="skill-row"><strong>Research:</strong> Literature Review, Experimental Design, Model Evaluation, Reproducible Research, Technical Writing</p>
+
+            <div class="skill-group">
+                <p class="skill-label">Programming &amp; Tools</p>
+                <p class="skill-items">Python, SQL, Git/GitHub, LaTeX, MS Excel, Google Sheets</p>
+            </div>
+
+            <div class="skill-group">
+                <p class="skill-label">AI/ML &amp; NLP</p>
+                <p class="skill-items">Large Language Models (LLMs), Knowledge Distillation, PEFT/LoRA, Quantization, Vector Search, RAG</p>
+            </div>
+
+            <div class="skill-group">
+                <p class="skill-label">Data Analytics</p>
+                <p class="skill-items">Pandas, NumPy, Matplotlib, Seaborn, Data Cleaning, Automation Pipelines</p>
+            </div>
+
+            <div class="skill-group">
+                <p class="skill-label">Research</p>
+                <p class="skill-items">Literature Review, Experimental Design, Model Evaluation, Reproducible Research, Technical Writing</p>
+            </div>
         </section>
 
         <section id="training">
@@ -515,7 +534,7 @@
             <div class="entry">
                 <div class="entry-top">
                     <span class="entry-title">Quality Assurance and Software Testing</span>
-                    <span class="entry-date">Sep 2024 &ndash; Dec 2024</span>
+                    <span class="entry-date">Sep 2024 - Dec 2024</span>
                 </div>
                 <p class="entry-sub">EDGE Project</p>
                 <ul class="entry-list">
@@ -526,7 +545,7 @@
             <div class="entry">
                 <div class="entry-top">
                     <span class="entry-title">Data Science Certification Programme</span>
-                    <span class="entry-date">Mar 2024 &ndash; Aug 2024</span>
+                    <span class="entry-date">Mar 2024 - Aug 2024</span>
                 </div>
                 <p class="entry-sub">Ostad</p>
                 <ul class="entry-list">
@@ -537,7 +556,7 @@
             <div class="entry">
                 <div class="entry-top">
                     <span class="entry-title">Job Readiness Training</span>
-                    <span class="entry-date">Jul 2024 &ndash; Aug 2024</span>
+                    <span class="entry-date">Jul 2024 - Aug 2024</span>
                 </div>
                 <p class="entry-sub">BRAC Career Hub</p>
                 <ul class="entry-list">
@@ -551,7 +570,7 @@
             <div class="entry">
                 <div class="entry-top">
                     <span class="entry-title">Farhana's Brainstation</span>
-                    <span class="entry-date">Mar 2024 &ndash; Dec 2024</span>
+                    <span class="entry-date">Mar 2024 - Dec 2024</span>
                 </div>
                 <p class="entry-sub">Campus Ambassador</p>
                 <ul class="entry-list">
